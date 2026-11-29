@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useSelector } from 'react-redux';
 
 import {
+  Button,
   Typography,
   Container,
   Paper,
@@ -22,6 +23,7 @@ import PositionValue from '../common/components/PositionValue';
 import usePositionAttributes from '../common/attributes/usePositionAttributes';
 import BackIcon from '../common/components/BackIcon';
 import fetchOrThrow from '../common/util/fetchOrThrow';
+import { useAttributePreference } from '../common/util/preferences';
 
 const useStyles = makeStyles()((theme) => ({
   root: {
@@ -52,6 +54,13 @@ const PositionPage = () => {
   const { id } = useParams();
 
   const [item, setItem] = useState();
+  const [showHidden, setShowHidden] = useState(false);
+
+  const hiddenAttributes = useAttributePreference('hiddenPositionAttributes', '')
+    .split(',')
+    .map((it) => it.trim());
+  const attributes = item ? Object.getOwnPropertyNames(item.attributes) : [];
+  const hiddenCount = attributes.filter((it) => hiddenAttributes.includes(it)).length;
 
   useAsyncTask(
     async ({ signal }) => {
@@ -88,6 +97,11 @@ const PositionPage = () => {
       </AppBar>
       <div className={classes.content}>
         <Container maxWidth="sm">
+          {hiddenCount > 0 && (
+            <Button size="small" onClick={() => setShowHidden(!showHidden)}>
+              {`${t(showHidden ? 'sharedHide' : 'sharedShowHidden')} (${hiddenCount})`}
+            </Button>
+          )}
           <Paper>
             <Table className={classes.table}>
               <TableHead>
@@ -113,17 +127,19 @@ const PositionPage = () => {
                       </TableRow>
                     ))}
                 {item &&
-                  Object.getOwnPropertyNames(item.attributes).map((attribute) => (
-                    <TableRow key={attribute}>
-                      <TableCell>{attribute}</TableCell>
-                      <TableCell>
-                        <strong>{positionAttributes[attribute]?.name}</strong>
-                      </TableCell>
-                      <TableCell>
-                        <PositionValue position={item} attribute={attribute} />
-                      </TableCell>
-                    </TableRow>
-                  ))}
+                  attributes
+                    .filter((attribute) => showHidden || !hiddenAttributes.includes(attribute))
+                    .map((attribute) => (
+                      <TableRow key={attribute}>
+                        <TableCell>{attribute}</TableCell>
+                        <TableCell>
+                          <strong>{positionAttributes[attribute]?.name}</strong>
+                        </TableCell>
+                        <TableCell>
+                          <PositionValue position={item} attribute={attribute} />
+                        </TableCell>
+                      </TableRow>
+                    ))}
               </TableBody>
             </Table>
           </Paper>
