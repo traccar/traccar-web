@@ -4,6 +4,6 @@
   "type": "module",
   "dependencies": {
     "express": "^5.2.1",
-    "ws": "^8.22.0"
+    "ws": "^8.23.0"
   }
 }
