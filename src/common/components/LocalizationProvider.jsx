@@ -6,6 +6,7 @@ import Loader from './Loader';
 import { useAsyncTask } from '../../reactHelper';
 import { sessionActions } from '../../store';
 import fetchOrThrow from '../util/fetchOrThrow';
+import { useRestriction } from '../util/permissions';
 
 import en from '../../resources/l10n/en.json';
 import 'dayjs/locale/en';
@@ -204,6 +205,7 @@ const ResolvedLocalizationProvider = ({ language, setLocalLanguage, children }) 
 export const LocalizationProvider = ({ children }) => {
   const dispatch = useDispatch();
   const user = useSelector((state) => state.session.user);
+  const readonly = useRestriction('readonly');
   const serverLanguage = useSelector((state) => state.session.server?.attributes?.language);
   const targetLanguage = user?.attributes?.language || serverLanguage;
   const remoteLanguage = targetLanguage && targetLanguage in languages ? targetLanguage : null;
@@ -214,7 +216,7 @@ export const LocalizationProvider = ({ children }) => {
 
   useAsyncTask(
     async ({ signal }) => {
-      if (user && !user.attributes.language && !serverLanguage) {
+      if (user && !readonly && !user.attributes.language && !serverLanguage) {
         const response = await fetchOrThrow(`api/users/${user.id}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
@@ -226,7 +228,7 @@ export const LocalizationProvider = ({ children }) => {
         dispatch(sessionActions.updateUser(updatedUser));
       }
     },
-    [user, serverLanguage, language, dispatch],
+    [user, readonly, serverLanguage, language, dispatch],
   );
 
   return (
