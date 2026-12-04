@@ -15,7 +15,7 @@
     "@mui/material": "^9.5.0",
     "@reduxjs/toolkit": "^2.16.0",
     "@tmcw/togeojson": "^7.1.4",
-    "@turf/circle": "^7.4.0",
+    "@turf/circle": "^7.5.1",
     "@yudiel/react-qr-scanner": "^2.6.0",
     "dayjs": "^1.11.23",
     "exceljs": "^4.4.0",
