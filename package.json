@@ -71,7 +71,7 @@
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "typescript": "^6.0.3",
     "vite": "^8.4.0",
     "vite-plugin-pwa": "^2.0.0",
