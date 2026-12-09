@@ -27,7 +27,7 @@ const MapDefaultCamera = ({ filteredPositions }) => {
         setInitialized(true);
       }
     } else {
-      if (defaultLatitude && defaultLongitude) {
+      if (defaultLatitude != null && defaultLongitude != null) {
         map.jumpTo({
           center: toMapCoordinates(defaultLongitude, defaultLatitude),
           zoom: defaultZoom,
