@@ -27,10 +27,16 @@ const MapDefaultCamera = ({ filteredPositions }) => {
         setInitialized(true);
       }
     } else {
-      if (defaultLatitude && defaultLongitude) {
+      // The backend stores unset preferences as 0, so a default of (0, 0, 0)
+      // cannot be told apart from an explicit one.  Keep the position fallback
+      // for that case while still allowing individual zero coordinates.
+      const latitude = defaultLatitude ?? 0;
+      const longitude = defaultLongitude ?? 0;
+      const zoom = defaultZoom ?? 0;
+      if (latitude !== 0 || longitude !== 0 || zoom > 0) {
         map.jumpTo({
-          center: toMapCoordinates(defaultLongitude, defaultLatitude),
-          zoom: defaultZoom,
+          center: toMapCoordinates(longitude, latitude),
+          zoom,
         });
         setInitialized(true);
       } else {
