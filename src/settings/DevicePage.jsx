@@ -19,7 +19,6 @@ import SelectField from '../common/components/SelectField';
 import deviceCategories from '../common/util/deviceCategories';
 import { useTranslation } from '../common/components/LocalizationProvider';
 import useDeviceAttributes from '../common/attributes/useDeviceAttributes';
-import { useManager } from '../common/util/permissions';
 import SettingsMenu from './components/SettingsMenu';
 import useCommonDeviceAttributes from '../common/attributes/useCommonDeviceAttributes';
 import { useCatch } from '../reactHelper';
@@ -30,8 +29,6 @@ import fetchOrThrow from '../common/util/fetchOrThrow';
 const DevicePage = () => {
   const { classes } = useSettingsStyles();
   const t = useTranslation();
-
-  const manager = useManager();
 
   const commonDeviceAttributes = useCommonDeviceAttributes(t);
   const deviceAttributes = useDeviceAttributes(t);
@@ -155,7 +152,6 @@ const DevicePage = () => {
                     setItem({ ...item, expirationTime: dayjs(e.target.value).toISOString() });
                   }
                 }}
-                disabled={!manager}
               />
               <FormControlLabel
                 control={
@@ -165,7 +161,6 @@ const DevicePage = () => {
                   />
                 }
                 label={t('sharedDisabled')}
-                disabled={!manager}
               />
               <Button variant="outlined" color="primary" onClick={() => setShowQr(true)}>
                 {t('sharedQrCode')}
