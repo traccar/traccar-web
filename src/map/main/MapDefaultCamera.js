@@ -9,8 +9,8 @@ const MapDefaultCamera = ({ filteredPositions }) => {
   const selectedDeviceId = useSelector((state) => state.devices.selectedId);
   const positions = useSelector((state) => state.session.positions);
 
-  const defaultLatitude = usePreference('latitude');
-  const defaultLongitude = usePreference('longitude');
+  const defaultLatitude = usePreference('latitude', 0);
+  const defaultLongitude = usePreference('longitude', 0);
   const defaultZoom = usePreference('zoom', 0);
 
   const [initialized, setInitialized] = useState(false);
@@ -27,7 +27,7 @@ const MapDefaultCamera = ({ filteredPositions }) => {
         setInitialized(true);
       }
     } else {
-      if (defaultLatitude && defaultLongitude) {
+      if (defaultLatitude !== 0 || defaultLongitude !== 0 || defaultZoom > 0) {
         map.jumpTo({
           center: toMapCoordinates(defaultLongitude, defaultLatitude),
           zoom: defaultZoom,
