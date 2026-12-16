@@ -17,7 +17,8 @@ import EditItemView from './components/EditItemView';
 import EditAttributesAccordion from './components/EditAttributesAccordion';
 import SelectField from '../common/components/SelectField';
 import deviceCategories from '../common/util/deviceCategories';
-import { useTranslation } from '../common/components/LocalizationProvider';
+import { useLocalization, useTranslation } from '../common/components/LocalizationProvider';
+import { customIconLabel } from '../common/util/customIcons';
 import useDeviceAttributes from '../common/attributes/useDeviceAttributes';
 import SettingsMenu from './components/SettingsMenu';
 import useCommonDeviceAttributes from '../common/attributes/useCommonDeviceAttributes';
@@ -29,6 +30,7 @@ import fetchOrThrow from '../common/util/fetchOrThrow';
 const DevicePage = () => {
   const { classes } = useSettingsStyles();
   const t = useTranslation();
+  const { language } = useLocalization();
 
   const commonDeviceAttributes = useCommonDeviceAttributes(t);
   const deviceAttributes = useDeviceAttributes(t);
@@ -128,7 +130,10 @@ const DevicePage = () => {
                 data={deviceCategories
                   .map((category) => ({
                     id: category,
-                    name: t(`category${category.replace(/^\w/, (c) => c.toUpperCase())}`),
+                    name:
+                      t(`category${category.replace(/^\w/, (c) => c.toUpperCase())}`) ??
+                      customIconLabel(category, language) ??
+                      category,
                   }))
                   .sort((a, b) => a.name.localeCompare(b.name))}
                 label={t('deviceCategory')}
