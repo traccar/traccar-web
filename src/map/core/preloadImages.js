@@ -1,6 +1,6 @@
 import { grey } from '@mui/material/colors';
 import { createTheme } from '@mui/material';
-import { loadImage, prepareIcon } from './mapUtil';
+import { loadImage, prepareIcon } from './imageUtil';
 
 import directionSvg from '../../resources/images/direction.svg';
 import backgroundSvg from '../../resources/images/background.svg';
@@ -124,15 +124,10 @@ export default async () => {
   mapImages.direction = await prepareIcon(await loadImage(directionSvg));
   await Promise.all(
     Object.keys(mapIcons).map(async (key) => {
-      const results = [];
+      const icon = await loadImage(mapIcons[key]);
       ['info', 'success', 'error', 'neutral'].forEach((color) => {
-        results.push(
-          loadImage(mapIcons[key]).then((icon) => {
-            mapImages[`${key}-${color}`] = prepareIcon(background, icon, theme.palette[color].main);
-          }),
-        );
+        mapImages[`${key}-${color}`] = prepareIcon(background, icon, theme.palette[color].main);
       });
-      await Promise.all(results);
     }),
   );
   await Promise.all(
