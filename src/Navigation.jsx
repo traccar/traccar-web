@@ -5,7 +5,7 @@ import MainPage from './main/MainPage';
 import App from './App';
 import Loader from './common/components/Loader';
 import { useAsyncTask } from './reactHelper';
-import { devicesActions } from './store';
+import { devicesActions, sessionActions } from './store';
 import { generateLoginToken } from './common/components/NativeInterface';
 import { useLocalization } from './common/components/LocalizationProvider';
 import fetchOrThrow from './common/util/fetchOrThrow';
@@ -95,7 +95,10 @@ const Navigation = () => {
 
       if (hasLoginToken) {
         const token = searchParams.get('token');
-        await fetch(`api/session?token=${encodeURIComponent(token)}`, { signal });
+        const response = await fetch(`api/session?token=${encodeURIComponent(token)}`, { signal });
+        if (response.ok) {
+          dispatch(sessionActions.updateUser(await response.json()));
+        }
         newParams.delete('token');
       }
 
