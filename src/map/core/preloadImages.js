@@ -1,6 +1,5 @@
 import { grey } from '@mui/material/colors';
 import { createTheme } from '@mui/material';
-import { loadImage, prepareIcon } from './mapUtil';
 
 import directionSvg from '../../resources/images/direction.svg';
 import backgroundSvg from '../../resources/images/background.svg';
@@ -118,21 +117,17 @@ const theme = createTheme({
   },
 });
 
-export default async () => {
+const loadImages = async () => {
+  const { loadImage, prepareIcon } = await import('./mapUtil');
   const background = await loadImage(backgroundSvg);
   mapImages.background = await prepareIcon(background);
   mapImages.direction = await prepareIcon(await loadImage(directionSvg));
   await Promise.all(
     Object.keys(mapIcons).map(async (key) => {
-      const results = [];
+      const icon = await loadImage(mapIcons[key]);
       ['info', 'success', 'error', 'neutral'].forEach((color) => {
-        results.push(
-          loadImage(mapIcons[key]).then((icon) => {
-            mapImages[`${key}-${color}`] = prepareIcon(background, icon, theme.palette[color].main);
-          }),
-        );
+        mapImages[`${key}-${color}`] = prepareIcon(background, icon, theme.palette[color].main);
       });
-      await Promise.all(results);
     }),
   );
   await Promise.all(
@@ -142,4 +137,14 @@ export default async () => {
       }),
     ),
   );
+};
+
+let images;
+
+export default () => {
+  images ??= loadImages().catch((error) => {
+    images = undefined;
+    throw error;
+  });
+  return images;
 };
