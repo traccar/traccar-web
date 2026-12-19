@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { shallowEqual, useSelector } from 'react-redux';
 import { map } from './MapView';
-import { loadImage, prepareIcon } from './mapUtil';
+import { loadImage, prepareIcon } from './imageUtil';
 import { useAsyncTask } from '../../reactHelper';
 import mediaUrl from '../../common/util/mediaUrl';
 
