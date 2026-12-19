@@ -22,6 +22,7 @@ const GroupsPage = () => {
   const navigate = useNavigate();
   const t = useTranslation();
 
+  const readonly = useRestriction('readonly');
   const limitCommands = useRestriction('limitCommands');
   const shareDisabled = useSelector((state) => state.session.server.attributes.disableShare);
   const user = useSelector((state) => state.session.user);
@@ -100,7 +101,7 @@ const GroupsPage = () => {
                   customActions={[
                     actionConnections,
                     ...(!limitCommands ? [actionCommand] : []),
-                    ...(!shareDisabled && !user.temporary ? [actionShare] : []),
+                    ...(!readonly && !shareDisabled && !user.temporary ? [actionShare] : []),
                   ]}
                 />
               </TableCell>
