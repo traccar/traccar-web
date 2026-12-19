@@ -28,7 +28,7 @@ import fetchOrThrow from '../common/util/fetchOrThrow';
 import useReportExport from './common/useReportExport';
 import AddressValue from '../common/components/AddressValue';
 import formatEventData from './common/formatEventData';
-import { eventIconKey } from '../map/core/preloadImages';
+import { eventIconKey } from '../map/core/mapIcons';
 import { deviceEquality } from '../common/util/deviceEquality';
 
 const columnsArray = [

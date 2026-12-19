@@ -24,7 +24,7 @@ import MapRouteCoordinates from '../map/MapRouteCoordinates';
 import MapScale from '../map/MapScale';
 import AddressValue from '../common/components/AddressValue';
 import formatEventData from './common/formatEventData';
-import { eventIconKey } from '../map/core/preloadImages';
+import { eventIconKey } from '../map/core/mapIcons';
 import fetchOrThrow from '../common/util/fetchOrThrow';
 import { deviceEquality } from '../common/util/deviceEquality';
 
