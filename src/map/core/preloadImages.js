@@ -127,12 +127,16 @@ const loadImages = async () => {
   if (direction) {
     mapImages.direction = prepareIcon(direction);
   }
+  const defaultIcon = await loadImage(mapIcons.default).catch(() => undefined);
   await Promise.allSettled(
     Object.keys(mapIcons).map(async (key) => {
-      const icon = await loadImage(mapIcons[key]);
-      ['info', 'success', 'error', 'neutral'].forEach((color) => {
-        mapImages[`${key}-${color}`] = prepareIcon(background, icon, theme.palette[color].main);
-      });
+      const icon =
+        key === 'default' ? defaultIcon : await loadImage(mapIcons[key]).catch(() => defaultIcon);
+      if (icon) {
+        ['info', 'success', 'error', 'neutral'].forEach((color) => {
+          mapImages[`${key}-${color}`] = prepareIcon(background, icon, theme.palette[color].main);
+        });
+      }
     }),
   );
   await Promise.allSettled(
