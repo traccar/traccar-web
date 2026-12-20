@@ -118,28 +118,39 @@ const theme = createTheme({
   },
 });
 
-export default async () => {
-  const background = await loadImage(backgroundSvg);
-  mapImages.background = await prepareIcon(background);
-  mapImages.direction = await prepareIcon(await loadImage(directionSvg));
-  await Promise.all(
+const loadImages = async () => {
+  const background = await loadImage(backgroundSvg).catch(() => null);
+  if (background) {
+    mapImages.background = prepareIcon(background);
+  }
+  const direction = await loadImage(directionSvg).catch(() => null);
+  if (direction) {
+    mapImages.direction = prepareIcon(direction);
+  }
+  const defaultIcon = await loadImage(mapIcons.default).catch(() => null);
+  await Promise.allSettled(
     Object.keys(mapIcons).map(async (key) => {
-      const results = [];
-      ['info', 'success', 'error', 'neutral'].forEach((color) => {
-        results.push(
-          loadImage(mapIcons[key]).then((icon) => {
-            mapImages[`${key}-${color}`] = prepareIcon(background, icon, theme.palette[color].main);
-          }),
-        );
-      });
-      await Promise.all(results);
+      const icon =
+        key === 'default' ? defaultIcon : await loadImage(mapIcons[key]).catch(() => defaultIcon);
+      if (icon) {
+        ['info', 'success', 'error', 'neutral'].forEach((color) => {
+          mapImages[`${key}-${color}`] = prepareIcon(background, icon, theme.palette[color].main);
+        });
+      }
     }),
   );
-  await Promise.all(
+  await Promise.allSettled(
     Object.keys(eventIcons).map((key) =>
       loadImage(eventIcons[key]).then((icon) => {
         mapImages[key] = prepareIcon(background, icon, theme.palette.neutral.main);
       }),
     ),
   );
+};
+
+let images;
+
+export default () => {
+  images ??= loadImages();
+  return images;
 };
