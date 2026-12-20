@@ -119,15 +119,15 @@ const theme = createTheme({
 });
 
 const loadImages = async () => {
-  const background = await loadImage(backgroundSvg).catch(() => undefined);
+  const background = await loadImage(backgroundSvg).catch(() => null);
   if (background) {
     mapImages.background = prepareIcon(background);
   }
-  const direction = await loadImage(directionSvg).catch(() => undefined);
+  const direction = await loadImage(directionSvg).catch(() => null);
   if (direction) {
     mapImages.direction = prepareIcon(direction);
   }
-  const defaultIcon = await loadImage(mapIcons.default).catch(() => undefined);
+  const defaultIcon = await loadImage(mapIcons.default).catch(() => null);
   await Promise.allSettled(
     Object.keys(mapIcons).map(async (key) => {
       const icon =
@@ -151,9 +151,6 @@ const loadImages = async () => {
 let images;
 
 export default () => {
-  images ??= loadImages().catch((error) => {
-    images = undefined;
-    throw error;
-  });
+  images ??= loadImages();
   return images;
 };
