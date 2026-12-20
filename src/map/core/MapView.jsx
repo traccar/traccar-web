@@ -126,7 +126,6 @@ const MapView = ({ children }) => {
       map.setStyle(style.style, { diff: false });
       map.setTransformRequest(style.transformRequest);
       await preloadImages();
-      if (signal.aborted) return;
       let timeoutId;
       const waiting = () => {
         if (signal.aborted) return;

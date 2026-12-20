@@ -119,10 +119,15 @@ const theme = createTheme({
 });
 
 const loadImages = async () => {
-  const background = await loadImage(backgroundSvg);
-  mapImages.background = await prepareIcon(background);
-  mapImages.direction = await prepareIcon(await loadImage(directionSvg));
-  await Promise.all(
+  const background = await loadImage(backgroundSvg).catch(() => undefined);
+  if (background) {
+    mapImages.background = prepareIcon(background);
+  }
+  const direction = await loadImage(directionSvg).catch(() => undefined);
+  if (direction) {
+    mapImages.direction = prepareIcon(direction);
+  }
+  await Promise.allSettled(
     Object.keys(mapIcons).map(async (key) => {
       const icon = await loadImage(mapIcons[key]);
       ['info', 'success', 'error', 'neutral'].forEach((color) => {
@@ -130,7 +135,7 @@ const loadImages = async () => {
       });
     }),
   );
-  await Promise.all(
+  await Promise.allSettled(
     Object.keys(eventIcons).map((key) =>
       loadImage(eventIcons[key]).then((icon) => {
         mapImages[key] = prepareIcon(background, icon, theme.palette.neutral.main);
