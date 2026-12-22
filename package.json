@@ -67,7 +67,7 @@
     "@vitejs/plugin-react-swc": "^4.3.3",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
-    "eslint-plugin-import-x": "^4.20.3",
+    "eslint-plugin-import-x": "^4.20.4",
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
