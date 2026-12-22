@@ -35,16 +35,15 @@ const LinkField = ({
 
   useAsyncTask(
     async ({ signal }) => {
-      if (active) {
-        const response = await fetchOrThrow(endpointLinked, { signal });
-        setLinked(await response.json());
-      }
+      const response = await fetchOrThrow(endpointLinked, { signal });
+      setLinked(await response.json());
     },
-    [active, endpointLinked],
+    [endpointLinked],
   );
 
   const onChange = useCatchCallback(
     async (value) => {
+      if (!linked) return;
       const createBody = (linkId) => ({ [keyBase]: baseId, [keyLink]: linkId });
       const oldValue = linked.map((it) => it.id);
       const newValue = value.map((it) => it.id);
@@ -85,16 +84,16 @@ const LinkField = ({
   return (
     <Autocomplete
       size="small"
-      loading={active && (!items || !linked)}
+      loading={!linked || (active && !items)}
       isOptionEqualToValue={(i1, i2) => i1.id === i2.id}
-      options={(linked && items) || []}
+      options={items || linked || []}
       getOptionLabel={(item) => titleGetter(item)}
       slotProps={{ chip: { size: 'small' } }}
       renderInput={(params) => (
         <TextField
           {...params}
           label={label}
-          placeholder={!active ? t('reportShow') : null}
+          placeholder={!active && !linked?.length ? t('reportShow') : null}
           onFocus={() => setActive(true)}
           slotProps={{
             ...params.slotProps,
@@ -105,7 +104,7 @@ const LinkField = ({
           }}
         />
       )}
-      value={(items && linked) || []}
+      value={linked || []}
       onChange={(_, value) => onChange(value)}
       multiple
     />
