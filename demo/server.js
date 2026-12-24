@@ -89,7 +89,7 @@ export const demoServer = (server) => {
     fleet.advance();
     const message = JSON.stringify({ devices: fleet.devices, positions: fleet.positions });
     sockets.clients.forEach((client) => {
-      if (client.readyState === WebSocket.OPEN) client.send(message);
+      if (client.readyState === WebSocket.OPEN && client.bufferedAmount === 0) client.send(message);
     });
   }, 5000);
   server.httpServer.on('close', () => {
