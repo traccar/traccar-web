@@ -19,7 +19,10 @@ const exportExcel = async (title, fileName, sheets, theme) => {
   const headerTextColor = `FF${rgbToHex(alpha(theme.palette.primary.contrastText, 1)).slice(1, 7).toUpperCase()}`;
 
   sheets.forEach((rows, sheetTitle) => {
-    const worksheet = workbook.addWorksheet(sheetTitle.replace(/[*?:\\/[\]]|^'|'$/g, ''));
+    const name = sheetTitle.replace(/[*?:\\/[\]]|^'|'$/g, '');
+    const worksheet = workbook.addWorksheet(
+      name.length >= 32 ? `${name.slice(0, 15)}…${name.slice(-15)}` : name,
+    );
     const headers = Object.keys(rows[0]);
 
     const titleRow = worksheet.addRow([title]);
